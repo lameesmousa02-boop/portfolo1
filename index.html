@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mohammed</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #3e2723, #d2b48c);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* شاشة البداية */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 45px;
+  text-shadow: 0 0 15px rgba(255,255,255,0.5);
+  animation: fadeIn 2s ease;
+}
+
+.cake {
+  font-size: 90px;
+  margin: 20px;
+  animation: float 2s infinite ease-in-out;
+}
+
+#startBtn {
+  margin-top: 20px;
+  padding: 14px 30px;
+  background: #5d4037;
+  border: none;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startBtn:hover {
+  transform: scale(1.1);
+}
+
+/* Popup الفيديو */
+.video-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.video-box {
+  background: #000;
+  padding: 10px;
+  border-radius: 15px;
+  animation: zoomIn 0.5s ease;
+}
+
+.video-box iframe {
+  width: 80vw;
+  height: 45vw;
+  max-width: 800px;
+  max-height: 450px;
+  border-radius: 10px;
+}
+
+.close-btn {
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  text-align: right;
+}
+
+/* الرسالة */
+.section2 {
+  min-height: 100vh;
+  background: #fff;
+  color: #333;
+  padding: 60px 20px;
+  text-align: center;
+  display: none;
+}
+
+.card {
+  margin-top: 30px;
+  background: #f5f5f5;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 2s ease;
+}
+
+.message {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/* كونفيتي */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1;}
+}
+
+@keyframes zoomIn {
+  from {transform: scale(0.5); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div class="hero">
+  <h1>🎉 Happy Birthday Baby 🎉</h1>
+  <div class="cake">🎂🕯️🕯️🕯️</div>
+  <button id="startBtn" onclick="openVideo()">🎥 افتح المفاجأة</button>
+</div>
+
+<!-- Popup الفيديو -->
+<div class="video-popup" id="popup">
+  <div class="video-box">
+    <div class="close-btn" onclick="closeVideo()">✖</div>
+    <iframe id="ytvideo"
+      src="https://www.youtube.com/embed/d7na29zqotQ"
+      allow="autoplay">
+    </iframe>
+  </div>
+</div>
+
+<!-- الرسالة -->
+<div class="section2" id="sec2">
+  <h2>🎬 لحظة خاصة</h2>
+
+  <div class="card">
+    <p class="message">
+      حموديي كل عام و انت بألف خير يا رب ❤️<br><br>
+      ان شاء الله العمر كله مليان سعادة و راحة<br>
+      و الله يبعتلك كل اشي بتتمناه 🤲 <br><br>
+      الله يخليلي اياك ولا يحرمنيي منك 💋
+    </p>
+  </div>
+</div>
+
+<script>
+
+/* فتح الفيديو */
+function openVideo() {
+  document.getElementById("popup").style.display = "flex";
+
+  document.getElementById("ytvideo").src =
+    "https://www.youtube.com/embed/d7na29zqotQ?autoplay=1";
+
+  createConfetti();
+}
+
+/* إغلاق الفيديو */
+function closeVideo() {
+  document.getElementById("popup").style.display = "none";
+
+  document.getElementById("ytvideo").src =
+    "https://www.youtube.com/embed/d7na29zqotQ";
+
+  document.getElementById("sec2").style.display = "block";
+}
+
+/* كونفيتي */
+function createConfetti() {
+  for (let i = 0; i < 80; i++) {
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+    conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(conf);
+  }
+}
+
+</script>
+
+</body>
+</html>
